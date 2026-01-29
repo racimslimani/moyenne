@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcul Moyenne Semestre</title>
+
+<style>
+body{
+  font-family:'Segoe UI', Arial;
+  background:#f2f5ff;
+  padding:15px;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  box-shadow:0 12px 25px rgba(0,0,0,.1);
+}
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.lang{
+  background:#0400E9;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:20px;
+}
+h2{
+  text-align:center;
+  color:#0400E9;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+th{
+  background:#0400E9;
+  color:white;
+  padding:8px;
+}
+td{
+  padding:6px;
+  text-align:center;
+}
+tr:nth-child(even){
+  background:#f8f9ff;
+}
+input{
+  width:60px;
+  padding:6px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  text-align:center;
+}
+.moyenne{
+  font-weight:bold;
+}
+.green{color:#1a9c3c;}
+.red{color:#e63946;}
+.result{
+  margin-top:20px;
+  padding:12px;
+  border-radius:12px;
+  background:#f0f3ff;
+  text-align:center;
+  font-size:18px;
+}
+.footer{
+  margin-top:20px;
+  text-align:center;
+  font-weight:bold;
+}
+@media(max-width:600px){
+  table{font-size:12px;}
+  input{width:50px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="header">
+  <strong id="title">Calcul Moyenne</strong>
+  <button class="lang" onclick="toggleLang()">FR / عربي</button>
+</div>
+
+<h2 id="subtitle">Calcul en temps réel</h2>
+
+<table>
+<tr>
+  <th id="h1">Module</th>
+  <th>Coef</th>
+  <th id="h2">Examen</th>
+  <th id="h3">TD</th>
+  <th id="h4">Moyenne</th>
+</tr>
+
+<tr><td>Comptabilité IFRS</td><td>2</td><td><input type="number" min="0" max="20" class="exam" oninput="update(this)"></td><td><input type="number" min="0" max="20" class="td" oninput="update(this)"></td><td class="moyenne"></td></tr>
+<tr><td>Fondement du commerce international</td><td>1</td><td><input type="number" min="0" max="20" class="exam" oninput="update(this)"></td><td><input type="number" min="0" max="20" class="td" oninput="update(this)"></td><td class="moyenne"></td></tr>
+<tr><td>Principes de management</td><td>2</td><td><input type="number" min="0" max="20" class="exam" oninput="update(this)"></td><td><input type="number" min="0" max="20" class="td" oninput="update(this)"></td><td class="moyenne"></td></tr>
+<tr><td>Recherche Opérationnelle 1</td><td>2</td><td><input type="number" min="0" max="20" class="exam" oninput="update(this)"></td><td><input type="number" min="0" max="20" class="td" oninput="update(this)"></td><td class="moyenne"></td></tr>
+<tr><td>Mathématique financière</td><td>2</td><td><input type="number" min="0" max="20" class="exam" oninput="update(this)"></td><td><input type="number" min="0" max="20" class="td" oninput="update(this)"></td><td class="moyenne"></td></tr>
+<tr><td>Programmation</td><td>1</td><td><input type="number" min="0" max="20" class="exam" oninput="update(this)"></td><td><input type="number" min="0" max="20" class="td" oninput="update(this)"></td><td class="moyenne"></td></tr>
+<tr><td>Statistique de gestion</td><td>2</td><td><input type="number" min="0" max="20" class="exam" oninput="update(this)"></td><td><input type="number" min="0" max="20" class="td" oninput="update(this)"></td><td class="moyenne"></td></tr>
+<tr><td>Droit des affaires</td><td>2</td><td><input type="number" min="0" max="20" class="exam" oninput="update(this)"></td><td><input type="number" min="0" max="20" class="td" oninput="update(this)"></td><td class="moyenne"></td></tr>
+<tr><td>Anglais commercial 1</td><td>1</td><td><input type="number" min="0" max="20" class="exam" oninput="update(this)"></td><td><input type="number" min="0" max="20" class="td" oninput="update(this)"></td><td class="moyenne"></td></tr>
+<tr><td>Marketing fondamental</td><td>2</td><td><input type="number" min="0" max="20" class="exam" oninput="update(this)"></td><td><input type="number" min="0" max="20" class="td" oninput="update(this)"></td><td class="moyenne"></td></tr>
+
+</table>
+
+<div class="result" id="general">Moyenne Générale : --</div>
+
+<div class="footer">Réalisé par <span style="color:#0400E9;">Slimani Racim</span></div>
+
+</div>
+
+<script>
+let fr=true;
+let coefs=[2,1,2,2,2,1,2,2,1,2];
+
+function update(el){
+  let row=el.parentElement.parentElement;
+  let exam=parseFloat(row.querySelector(".exam").value);
+  let td=parseFloat(row.querySelector(".td").value);
+  let cell=row.querySelector(".moyenne");
+
+  if(exam>20 || td>20){
+    alert("La note ne doit pas dépasser 20");
+    el.value="";
+    return;
+  }
+
+  let m=null;
+  if(!isNaN(exam) && !isNaN(td)) m=exam*0.6 + td*0.4;
+  else if(!isNaN(exam)) m=exam;
+  else if(!isNaN(td)) m=td;
+
+  if(m!==null){
+    cell.innerText=m.toFixed(2);
+    cell.className="moyenne "+(m>=10?"green":"red");
+  }else{
+    cell.innerText="";
+    cell.className="moyenne";
+  }
+
+  calculGeneral();
+}
+
+function calculGeneral(){
+  let rows=document.querySelectorAll("table tr");
+  let sum=0,total=0,i=0;
+
+  rows.forEach((r,idx)=>{
+    if(idx>0){
+      let cell=r.querySelector(".moyenne");
+      if(cell.innerText!==""){
+        sum+=parseFloat(cell.innerText)*coefs[i];
+        total+=coefs[i];
+      }
+      i++;
+    }
+  });
+
+  if(total>0){
+    document.getElementById("general").innerText=
+      (fr?"Moyenne Générale":"المعدل العام")+" : "+(sum/total).toFixed(2);
+  }
+}
+
+function toggleLang(){
+  fr=!fr;
+  document.getElementById("title").innerText=fr?"Calcul Moyenne":"حساب المعدل";
+  document.getElementById("subtitle").innerText=fr?"Calcul en temps réel":"حساب فوري";
+  document.getElementById("h1").innerText=fr?"Module":"المقياس";
+  document.getElementById("h2").innerText=fr?"Examen":"امتحان";
+  document.getElementById("h3").innerText=fr?"TD":"أعمال موجهة";
+  document.getElementById("h4").innerText=fr?"Moyenne":"المعدل";
+}
+</script>
+
+</body>
+</html>
